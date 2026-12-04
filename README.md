@@ -15,19 +15,27 @@
 make up        # PostgreSQL + сервер в Docker
 ```
 
-Swagger UI: <http://localhost:8080/swagger/index.html>, спецификация: `/openapi.yaml`.
+Swagger UI: <http://localhost:8081/swagger/index.html>, спецификация: `/openapi.yaml`.
 
-Локально без Docker-образа сервера:
+Интерактивный прототип на демонстрационных данных: <http://localhost:8081/ui/>.
+Все 14 экранов доступны в [каталоге](http://localhost:8081/ui/#states).
+
+Для локальной сборки интерфейса нужны Node.js 24 или новее и npm.
 
 ```sh
 make db        # только PostgreSQL в Docker
-make run       # go run ./cmd/server, миграции применяются при старте
+make run       # сборка интерфейса и запуск Go-сервера с миграциями
 ```
+
+Исходники интерфейса на React и [Astryx](https://astryx.atmeta.com/) с тёмной темой на палитре Окабе–Ито
+находятся в `internal/httpapi/frontend/`. Команда `make frontend` собирает ресурсы
+для `/ui/` перед прямым запуском `go run ./cmd/server`. `make build` и Docker
+собирают интерфейс автоматически, а Go встраивает ресурсы в бинарник.
 
 | Переменная | По умолчанию |
 |---|---|
-| `DATABASE_URL` | `postgres://poker:poker@localhost:5432/poker?sslmode=disable` |
-| `HTTP_ADDR` | `:8080` |
+| `DATABASE_URL` | `postgres://poker:poker@localhost:5433/poker?sslmode=disable` |
+| `HTTP_ADDR` | `:8081` (локальный запуск) |
 | `JWT_SECRET` | `dev-secret-change-me` (с предупреждением в логе) |
 | `TOKEN_TTL` | `24h` |
 | `MIGRATE` | `true` — применять `db/migrations` при старте |
@@ -41,7 +49,7 @@ make run       # go run ./cmd/server, миграции применяются п
    чей это `player_id`, и переключите токен на этого игрока.
 5. `POST /api/game/reroll` с `{"fixed_die_ids": [...]}` (до двух раз), затем
    `POST /api/turns/{turn_id}/finish` с `combo_id` из `combinations`.
-6. Повторяйте шаги 4–5, пока `state` не вернёт `FINISHED`, `results` и `winner_ids`.
+6. Повторяйте шаги 4–5, пока `state` не вернёт `FINISHED` и `results`. У всех победителей `place = 1`.
 
 ## Эндпоинты → SQL-функции
 

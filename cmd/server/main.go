@@ -47,8 +47,8 @@ func loadConfig() (config, error) {
 		return config{}, errors.New("MIGRATE: " + err.Error())
 	}
 	return config{
-		addr:        env("HTTP_ADDR", ":8080"),
-		databaseURL: env("DATABASE_URL", "postgres://poker:poker@localhost:5432/poker?sslmode=disable"),
+		addr:        env("HTTP_ADDR", ":8081"),
+		databaseURL: env("DATABASE_URL", "postgres://poker:poker@localhost:5433/poker?sslmode=disable"),
 		jwtSecret:   env("JWT_SECRET", devSecret),
 		tokenTTL:    ttl,
 		migrate:     migrate,

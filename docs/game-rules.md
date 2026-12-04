@@ -161,7 +161,7 @@ stateDiagram-v2
 | 0 очков, если комбинации нет | `skip_turn`, `calc_score` |
 | Выбор одной из нескольких комбинаций | `available_combinations`, `finish_turn` |
 | Партия окончена, когда у всех `N` ходов | `is_session_complete`, `finish_session` |
-| Победитель по максимуму очков, ничья | `get_winners`, `get_standings` |
+| Первое место у всех игроков с максимальным числом очков | `get_standings` |
 
 ---
 

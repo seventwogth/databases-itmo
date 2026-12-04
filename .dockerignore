@@ -1,2 +1,6 @@
 .git
 bin/
+internal/httpapi/frontend/node_modules/
+internal/httpapi/web/app.js
+internal/httpapi/web/app.js.LEGAL.txt
+internal/httpapi/web/style.css

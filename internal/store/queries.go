@@ -8,7 +8,6 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-// Queries — обёртки над SQL-функциями. Имена методов повторяют имена функций.
 type Queries struct {
 	q Querier
 }
@@ -116,9 +115,8 @@ type TurnProgress struct {
 }
 
 type SessionResult struct {
-	Status    string     `db:"status"     json:"status"`
-	Results   []Standing `db:"results"    json:"results"`
-	WinnerIDs []int32    `db:"winner_ids" json:"winner_ids"`
+	Status  string     `db:"status"  json:"status"`
+	Results []Standing `db:"results" json:"results"`
 }
 
 // ---------- Хелперы ----------
@@ -272,9 +270,6 @@ func (q *Queries) GetSessionResult(ctx context.Context, sessionID int32) (Sessio
 func normalizeResult(r SessionResult, err error) (SessionResult, error) {
 	if r.Results == nil {
 		r.Results = []Standing{}
-	}
-	if r.WinnerIDs == nil {
-		r.WinnerIDs = []int32{}
 	}
 	return r, err
 }

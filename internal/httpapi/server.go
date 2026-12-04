@@ -39,6 +39,7 @@ func (s *Server) Handler() http.Handler {
 		_, _ = w.Write(api.OpenAPI)
 	})
 	mux.Handle("GET /swagger/", httpSwagger.Handler(httpSwagger.URL("/openapi.yaml")))
+	mux.Handle("GET /ui/", previewHandler())
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		http.Redirect(w, r, "/swagger/index.html", http.StatusFound)
 	})

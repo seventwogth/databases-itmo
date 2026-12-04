@@ -308,8 +308,7 @@ paths:
       description: |
         - `LOBBY_OPEN` — только состав лобби.
         - `IN_PROGRESS` — статистика в `players` и текущий ход (`advance_turn`, `active_turn`, `get_turn_state`, `available_combinations`).
-        - Все сделали N ходов — `finish_session` (если статус ещё не `FINISHED`), затем `results` и `winner_ids`.
-          Несколько `winner_ids` — ничья.
+        - Все сделали N ходов — `finish_session` (если статус ещё не `FINISHED`), затем `results`.
       responses:
         '200':
           description: Состояние
@@ -590,9 +589,5 @@ components:
           items: { $ref: '#/components/schemas/AvailableCombination' }
         results:
           type: array
-          description: FINISHED
+          description: 'При FINISHED содержит итоговые места. Все игроки с `place = 1` — победители.'
           items: { $ref: '#/components/schemas/Standing' }
-        winner_ids:
-          type: array
-          description: FINISHED — `player_id` победителей; несколько — ничья
-          items: { type: integer }

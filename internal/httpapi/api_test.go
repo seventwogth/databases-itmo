@@ -127,6 +127,7 @@ type playerRef struct {
 	PlayerID    int32 `json:"player_id"`
 	UserID      int32 `json:"user_id"`
 	TotalPoints int32 `json:"total_points"`
+	Place       int32 `json:"place"`
 }
 
 type sessionPlayer struct {
@@ -149,7 +150,6 @@ type state struct {
 	Combinations         []combo
 	Standings            json.RawMessage `json:"standings"`
 	Results              []playerRef
-	WinnerIDs            []int32 `json:"winner_ids"`
 }
 
 func TestFullGame(t *testing.T) {
@@ -352,16 +352,24 @@ func TestFullGame(t *testing.T) {
 	}
 
 	// 8. Результаты
-	if len(st.Results) != 2 || len(st.WinnerIDs) == 0 || st.TurnRemainingSeconds != nil {
+	if len(st.Results) != 2 || st.TurnRemainingSeconds != nil {
 		t.Fatalf("finished state: %+v", st)
 	}
-	maxPts := st.Results[0].TotalPoints
-	for _, w := range st.WinnerIDs {
-		for _, r := range st.Results {
-			if r.PlayerID == w && r.TotalPoints != maxPts {
-				t.Fatalf("winner %d has %d, max %d", w, r.TotalPoints, maxPts)
-			}
+	for i, result := range st.Results {
+		wantPoints := pointsByPlayer[result.PlayerID]
+		wantPlace := int32(1)
+		if pointsByPlayer[st.Results[1-i].PlayerID] > wantPoints {
+			wantPlace = 2
 		}
+		if result.TotalPoints != wantPoints || result.Place != wantPlace {
+			t.Fatalf("player %d: expected total_points %d and place %d, got %+v",
+				result.PlayerID, wantPoints, wantPlace, result)
+		}
+	}
+	var finished map[string]json.RawMessage
+	c.call("GET", statePath, alice.Token, nil, 200, &finished)
+	if _, exists := finished["winner_ids"]; exists {
+		t.Fatal("finished state contains the obsolete winner_ids field")
 	}
 	c.expectError("POST", "/api/game/reroll", alice.Token, map[string]any{"fixed_die_ids": []int32{}}, 403, "not_your_turn")
 	c.expectError("POST", fmt.Sprintf("/api/sessions/%d/leave", sid), alice.Token, nil, 409, "session_finished")

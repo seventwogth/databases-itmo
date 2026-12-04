@@ -228,8 +228,8 @@ sequenceDiagram
             end
             S->>DB: SELECT players + total_points
             DB-->>S: results[]
-            Note over S,DB: Максимальный total_points определяет победителя.<br/>При равенстве максимума winner_ids содержит несколько игроков (ничья).
-            S-->>C: status = FINISHED, results[], winner_ids[]
+            Note over S,DB: Все игроки с максимальным total_points получают place = 1.<br/>При равенстве максимума первое место делят несколько игроков.
+            S-->>C: status = FINISHED, results[]
             C-->>U: Страница результатов
         end
     end
@@ -266,5 +266,5 @@ sequenceDiagram
 | Начало игры и первый бросок | Auth Token + session_id | current_player_id, turn_number = 1, turn_id, throw_number = 1, dice[], combinations[] |
 | Фиксация и повторный бросок | Auth Token + fixed_die_ids[] | dice[], throw_number, combinations[] |
 | Завершение хода | Auth Token + turn_id + combo_id | score, total_points |
-| Состояние партии (polling) | Auth Token + session_id | `IN_PROGRESS`: players[] со статистикой, current_player_id, turn_number, turn_id, throw_number, turn_remaining_seconds, dice[], combinations[]<br/>`FINISHED`: results[], winner_ids[] |
+| Состояние партии (polling) | Auth Token + session_id | `IN_PROGRESS`: players[] со статистикой, current_player_id, turn_number, turn_id, throw_number, turn_remaining_seconds, dice[], combinations[]<br/>`FINISHED`: results[] с итоговыми местами |
 | Выход из матча | Auth Token + session_id | Профиль игрока |

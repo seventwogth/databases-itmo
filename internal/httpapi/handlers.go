@@ -398,8 +398,7 @@ type sessionStateResponse struct {
 	Combinations         []store.AvailableCombination `json:"combinations,omitzero"`
 
 	// FINISHED
-	Results   []store.Standing `json:"results,omitzero"`
-	WinnerIDs []int32          `json:"winner_ids,omitzero"`
+	Results []store.Standing `json:"results,omitzero"`
 }
 
 func (s *Server) sessionState(w http.ResponseWriter, r *http.Request) error {
@@ -433,7 +432,7 @@ func (s *Server) sessionState(w http.ResponseWriter, r *http.Request) error {
 				if err != nil {
 					return err
 				}
-				resp.Status, resp.Results, resp.WinnerIDs = res.Status, res.Results, res.WinnerIDs
+				resp.Status, resp.Results = res.Status, res.Results
 				return nil
 			}
 			return fillInProgress(r, q, sid, &resp)
@@ -442,7 +441,7 @@ func (s *Server) sessionState(w http.ResponseWriter, r *http.Request) error {
 			if err != nil {
 				return err
 			}
-			resp.Results, resp.WinnerIDs = res.Results, res.WinnerIDs
+			resp.Results = res.Results
 			return nil
 		}
 	})
